@@ -1,0 +1,807 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+
+    /*
+     * ヘッダーの高さ分だけ
+     * スクロール位置を調整
+     */
+    scroll-padding-top: 150px;
+}
+
+body {
+    margin: 0;
+
+    font-family:
+        "Yu Gothic",
+        "Hiragino Kaku Gothic ProN",
+        "Noto Sans JP",
+        sans-serif;
+
+    background-color: #f5f1ea;
+    color: #333;
+
+    line-height: 1.8;
+}
+
+
+/* =========================
+   ヘッダー
+========================= */
+
+header {
+    height: 130px;
+
+    background-color: #6b4f3a;
+    color: white;
+
+    position: relative;
+
+    z-index: 100;
+}
+
+.header-inner {
+    height: 100%;
+
+    max-width: 1200px;
+
+    margin: 0 auto;
+
+    padding: 15px 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 30px;
+}
+
+.site-title {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.site-title h1 {
+     margin: 0px;
+     font-size: 45px;
+}
+
+.site-title p {
+    margin: 0;
+    font-size: 20px;
+    color: #eee;
+}
+
+
+/* =========================
+   ドロップダウン
+========================= */
+
+.dropdown {
+    position: relative;
+}
+
+
+/* ボタン */
+
+.dropdown-button {
+
+    border: none;
+
+    padding: 10px 18px;
+
+    border-radius: 7px;
+
+    background-color:
+        rgba(255, 255, 255, 0.12);
+
+    color: white;
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+.dropdown-button:hover {
+
+    background-color:
+        rgba(255, 255, 255, 0.22);
+}
+
+
+/* メニュー本体 */
+
+.dropdown-content {
+
+    position: absolute;
+
+    top: calc(100% + 8px);
+
+    right: 0;
+
+    width: 230px;
+
+    background-color: white;
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.2);
+
+    overflow: hidden;
+
+    /*
+     * 普段は隠す
+     */
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(-5px);
+
+    transition:
+        opacity 0.2s,
+        transform 0.2s,
+        visibility 0.2s;
+}
+
+
+/*
+ * マウスを乗せたとき
+ * またはキーボードで選択したとき
+ */
+
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+
+/* メニュー項目 */
+
+.dropdown-content a {
+
+    display: block;
+
+    padding: 12px 16px;
+
+    color: #4b3525;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    border-bottom: 1px solid #eee;
+
+    transition: background-color 0.2s;
+}
+
+.dropdown-content a:last-child {
+
+    border-bottom: none;
+}
+
+.dropdown-content a:hover {
+
+    background-color: #f5f1ea;
+}
+
+
+/* =========================
+   PC用 左メニュー
+========================= */
+
+.side-menu {
+
+    /*
+     * ここが重要です。
+     *
+     * topを130pxにせず、
+     * 画面の一番上から固定します。
+     */
+    position: fixed;
+
+    left: 0;
+    top: 0;
+
+    width: 220px;
+
+    height: 100vh;
+
+    padding: 160px 20px 30px;
+
+    background-color: #3e3026;
+
+    color: white;
+
+    z-index: 50;
+
+    overflow-y: auto;
+}
+
+
+.side-menu h2 {
+
+    margin-top: 0;
+
+    font-size: 19px;
+}
+
+.side-menu a {
+
+    display: block;
+
+    width: 100%;
+
+    padding: 12px;
+
+    margin-bottom: 8px;
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 6px;
+
+    transition: 0.2s;
+}
+
+.side-menu a:hover {
+
+    background-color:
+        rgba(255, 255, 255, 0.12);
+}
+
+
+/* =========================
+   メイン
+========================= */
+
+main {
+
+    max-width: 900px;
+
+    margin: 50px auto;
+
+    padding: 0 20px;
+}
+
+
+/*
+ * PCでは左メニューの幅を
+ * 空ける
+ */
+
+@media (min-width: 1000px) {
+
+    main {
+
+        margin-left: 260px;
+
+        margin-right: 40px;
+
+        max-width: 900px;
+    }
+}
+
+
+/* =========================
+   本のカード
+========================= */
+
+.book-card {
+
+    display: flex;
+
+    gap: 40px;
+
+    margin-bottom: 40px;
+
+    background-color: white;
+
+    padding: 40px;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* 選択された本 */
+
+.book-card:target {
+
+    box-shadow:
+        0 0 0 3px #8b6b52,
+        0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================
+   本の表紙
+========================= */
+
+.book-image {
+
+    flex: 0 0 220px;
+}
+
+.book-image img {
+
+    display: block;
+
+    width: 100%;
+
+    height: 320px;
+
+    object-fit: cover;
+
+    border-radius: 6px;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+
+/* =========================
+   本の情報
+========================= */
+
+.book-info {
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+.book-info h2 {
+
+    margin: 0 0 10px;
+
+    font-size: 28px;
+
+    line-height: 1.4;
+
+    color: #4b3525;
+}
+
+.author {
+
+    margin: 0 0 15px;
+
+    color: #777;
+}
+
+.rating {
+
+    margin: 0 0 25px;
+
+    color: #d49a24;
+
+    font-size: 22px;
+}
+
+.rating span {
+
+    color: #555;
+
+    font-size: 14px;
+
+    margin-left: 8px;
+}
+
+.book-info h3 {
+
+    margin: 25px 0 10px;
+
+    padding-left: 12px;
+
+    border-left: 5px solid #6b4f3a;
+
+    font-size: 20px;
+
+    color: #4b3525;
+}
+
+
+/* =========================
+   感想の画像
+========================= */
+
+.review-image {
+
+    display: block;
+
+    width: 100%;
+
+    max-height: 400px;
+
+    object-fit: cover;
+
+    margin: 30px 0;
+
+    border-radius: 10px;
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+
+/* =========================
+   About
+========================= */
+
+.about {
+
+    margin-top: 40px;
+
+    padding: 30px 40px;
+
+    background-color: white;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.about h2 {
+
+    margin-top: 0;
+
+    color: #4b3525;
+}
+
+
+/* =========================
+   フッター
+========================= */
+
+footer {
+
+    margin-top: 80px;
+
+    padding: 35px 20px;
+
+    text-align: center;
+
+    background-color: #3e3026;
+
+    color: white;
+}
+
+footer h2 {
+
+    margin-top: 0;
+
+    font-size: 20px;
+}
+
+.footer-menu {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+    max-width: 800px;
+
+    margin: 20px auto 30px;
+}
+
+.footer-menu a {
+
+    padding: 8px 14px;
+
+    border-radius: 6px;
+
+    background-color:
+        rgba(255, 255, 255, 0.08);
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 14px;
+}
+
+.footer-menu a:hover {
+
+    background-color:
+        rgba(255, 255, 255, 0.18);
+}
+
+.copyright {
+
+    margin: 0;
+
+    font-size: 13px;
+
+    opacity: 0.7;
+}
+
+
+/* =========================
+   タブレット・スマホ
+========================= */
+
+@media (max-width: 999px) {
+
+    /*
+     * PC用の左メニューを消す
+     */
+
+    .side-menu {
+        display: none;
+    }
+
+    main {
+
+        max-width: 850px;
+    }
+}
+
+
+/* =========================
+   スマートフォン
+========================= */
+
+@media (max-width: 700px) {
+
+    header {
+
+        height: auto;
+
+        min-height: 130px;
+    }
+
+    .header-inner {
+
+        padding: 18px 15px;
+
+        flex-direction: column;
+
+        justify-content: center;
+
+        gap: 10px;
+    }
+
+     .site-title {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .site-title p {
+        font-size: 12px;
+    }
+
+
+    /* ドロップダウン */
+
+    .dropdown {
+
+        width: 100%;
+
+        display: flex;
+
+        justify-content: center;
+    }
+
+    .dropdown-button {
+
+        font-size: 13px;
+
+        padding: 8px 16px;
+    }
+
+    .dropdown-content {
+
+        left: 50%;
+
+        right: auto;
+
+        transform:
+            translate(-50%, -5px);
+
+        width: 220px;
+    }
+
+    .dropdown:hover .dropdown-content,
+    .dropdown:focus-within .dropdown-content {
+
+        transform:
+            translate(-50%, 0);
+    }
+
+
+    /* メイン */
+
+    main {
+
+        width: calc(100% - 24px);
+
+        margin: 25px auto;
+
+        padding: 0;
+    }
+
+
+    /* 本 */
+
+    .book-card {
+
+        flex-direction: column;
+
+        gap: 20px;
+
+        padding: 22px 18px;
+
+        border-radius: 14px;
+    }
+
+
+    /* 表紙 */
+
+    .book-image {
+
+        width: 180px;
+
+        margin: 0 auto;
+    }
+
+    .book-image img {
+
+        width: 180px;
+
+        height: 260px;
+    }
+
+
+    /* タイトル */
+
+    .book-info h2 {
+
+        font-size: 22px;
+
+        text-align: center;
+    }
+
+    .author {
+
+        text-align: center;
+
+        font-size: 14px;
+    }
+
+
+    /* 評価 */
+
+    .rating {
+
+        text-align: center;
+
+        font-size: 20px;
+
+        margin-bottom: 20px;
+    }
+
+
+    /* 感想 */
+
+    .book-info h3 {
+
+        font-size: 18px;
+
+        margin-top: 20px;
+    }
+
+    .book-info p {
+
+        font-size: 15px;
+
+        line-height: 1.9;
+    }
+
+
+    /* 感想画像 */
+
+    .review-image {
+
+        margin: 25px 0;
+
+        max-height: 250px;
+
+        border-radius: 8px;
+    }
+
+
+    /* About */
+
+    .about {
+
+        margin-top: 25px;
+
+        padding: 22px 18px;
+
+        border-radius: 14px;
+    }
+
+    .about h2 {
+
+        font-size: 20px;
+    }
+
+
+    /* フッター */
+
+    footer {
+
+        margin-top: 50px;
+
+        padding: 30px 15px;
+    }
+
+    .footer-menu {
+
+        gap: 6px;
+    }
+
+    .footer-menu a {
+
+        font-size: 12px;
+
+        padding: 7px 9px;
+    }
+}
+
+
+/* =========================
+   小さいスマホ
+========================= */
+
+@media (max-width: 380px) {
+
+    .book-card {
+
+        padding: 18px 15px;
+    }
+
+    .book-image {
+
+        width: 160px;
+    }
+
+    .book-image img {
+
+        width: 160px;
+
+        height: 235px;
+    }
+
+    .book-info h2 {
+
+        font-size: 20px;
+    }
+
+    .book-info p {
+
+        font-size: 14px;
+    }
+}
