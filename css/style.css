@@ -417,6 +417,40 @@ main {
     color: #4b3525;
 }
 
+details {
+    margin-top: 20px;
+}
+
+summary {
+    display: inline-block;
+
+    padding: 8px 18px;
+
+    background-color: #6b4f3a;
+    color: white;
+
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    font-size: 14px;
+
+    transition: 0.2s;
+}
+
+summary:hover {
+    background-color: #4b3525;
+}
+
+/* 開いたときの文章 */
+details[open] {
+    margin-top: 20px;
+}
+
+details[open] summary {
+    margin-bottom: 15px;
+}
+
 
 /* =========================
    感想の画像
