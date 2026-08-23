@@ -14,10 +14,280 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
+
+    <!-- =========================
+         ヘッダー
+    ========================== -->
+
     <header>
-      <p>"おっぱいは偶関数"</p>
+        <div class="header-inner">
+
+            <div class="site-title">
+                <h1>たまいち書店</h1>
+                <p>オススメの本を紹介するサイト</p>
+            </div>
+
+            <!-- ドロップダウンメニュー -->
+            <nav class="dropdown">
+
+                <button class="dropdown-button">
+                    本を選ぶ ▼
+                </button>
+
+                <div class="dropdown-content">
+
+                    <a href="#book1">
+                        君の膵臓をたべたい
+                    </a>
+
+                    <a href="#book2">
+                        夜は短し歩けよ乙女
+                    </a>
+
+                    <a href="#book3">
+                        星の王子さま
+                    </a>
+
+                </div>
+
+            </nav>
+
+        </div>
     </header>
-    <main></main>
-    <footer></footer>
-  </body>
+
+
+    <!-- =========================
+         PC用 左メニュー
+    ========================== -->
+
+    <aside class="side-menu">
+
+        <h2>📖 本を選ぶ</h2>
+
+        <a href="#book1">
+            君の膵臓をたべたい
+        </a>
+
+        <a href="#book2">
+            夜は短し歩けよ乙女
+        </a>
+
+        <a href="#book3">
+            星の王子さま
+        </a>
+
+    </aside>
+
+
+    <!-- =========================
+         メイン
+    ========================== -->
+
+    <main>
+
+        <!-- 本1 -->
+
+        <article id="book1" class="book-card">
+
+            <div class="book-image">
+                <img
+                    src="https://picsum.photos/400/600?random=1"
+                    alt="本のイメージ">
+            </div>
+
+            <div class="book-info">
+
+                <h2>君の膵臓をたべたい</h2>
+
+                <p class="author">
+                    著者：住野よる
+                </p>
+
+                <p class="rating">
+                    ★★★★★
+                    <span>5 / 5</span>
+                </p>
+
+                <h3>感想</h3>
+
+                <p>
+                    とても印象に残った作品でした。
+                    主人公と桜良の関係が少しずつ変化していくところが
+                    特に面白かったです。
+                </p>
+
+                <img
+                    class="review-image"
+                    src="https://picsum.photos/800/450?random=11"
+                    alt="読書をイメージした画像">
+
+                <p>
+                    普段はあまり人と関わろうとしない主人公が、
+                    桜良と過ごす時間の中で少しずつ変わっていく様子が
+                    丁寧に描かれていました。
+                </p>
+
+                <p>
+                    「人との出会いによって人生が変わる」ということを
+                    改めて考えさせられる作品でした。
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- 本2 -->
+
+        <article id="book2" class="book-card">
+
+            <div class="book-image">
+                <img
+                    src="https://picsum.photos/400/600?random=2"
+                    alt="本のイメージ">
+            </div>
+
+            <div class="book-info">
+
+                <h2>夜は短し歩けよ乙女</h2>
+
+                <p class="author">
+                    著者：森見登美彦
+                </p>
+
+                <p class="rating">
+                    ★★★★☆
+                    <span>4 / 5</span>
+                </p>
+
+                <h3>感想</h3>
+
+                <p>
+                    独特な世界観とテンポの良い文章が
+                    とても印象的でした。
+                    現実のようで現実ではない、
+                    不思議な街を歩いているような感覚になりました。
+                </p>
+
+                <img
+                    class="review-image"
+                    src="https://picsum.photos/800/450?random=22"
+                    alt="夜の街をイメージした画像">
+
+                <p>
+                    登場人物たちの個性が強く、
+                    次に何が起こるのか予想できないところも
+                    この作品の魅力だと思います。
+                </p>
+
+                <p>
+                    軽い気持ちで読み始めましたが、
+                    読み終わった後には独特の余韻が残りました。
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- 本3 -->
+
+        <article id="book3" class="book-card">
+
+            <div class="book-image">
+                <img
+                    src="https://picsum.photos/400/600?random=3"
+                    alt="本のイメージ">
+            </div>
+
+            <div class="book-info">
+
+                <h2>星の王子さま</h2>
+
+                <p class="author">
+                    著者：サン＝テグジュペリ
+                </p>
+
+                <p class="rating">
+                    ★★★★★
+                    <span>5 / 5</span>
+                </p>
+
+                <h3>感想</h3>
+
+                <p>
+                    子どもの頃に読んだときと、
+                    大人になってから読んだときで
+                    印象が変わる作品だと思いました。
+                </p>
+
+                <img
+                    class="review-image"
+                    src="https://picsum.photos/800/450?random=33"
+                    alt="星空をイメージした画像">
+
+                <p>
+                    一見するとシンプルな物語ですが、
+                    読み進めると「大切なものとは何か」について
+                    深く考えさせられます。
+                </p>
+
+                <p>
+                    短い作品なので、時間があるときに
+                    何度も読み返したくなる本です。
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- サイトについて -->
+
+        <section class="about">
+
+            <h2>このサイトについて</h2>
+
+            <p>
+                このサイトでは、私が読んだ本の感想を紹介しています。
+                小説やエッセイなど、さまざまな本について
+                自分が感じたことを記録しています。
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         フッター
+    ========================== -->
+
+    <footer>
+
+        <h2>📖 本を選ぶ</h2>
+
+        <nav class="footer-menu">
+
+            <a href="#book1">
+                君の膵臓をたべたい
+            </a>
+
+            <a href="#book2">
+                夜は短し歩けよ乙女
+            </a>
+
+            <a href="#book3">
+                星の王子さま
+            </a>
+
+        </nav>
+
+        <p class="copyright">
+            &copy; 2026 珠一書店
+        </p>
+
+    </footer>
+
+</body>
 </html>
