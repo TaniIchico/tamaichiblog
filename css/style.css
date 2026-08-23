@@ -430,6 +430,94 @@ main {
     font-size: 18px;
 }
 
+.character-comment {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    margin: 35px 0;
+
+}
+
+
+/* キャラクター */
+
+.character-image {
+
+    width: 100px;
+
+    height: 100px;
+
+    object-fit: contain;
+
+    flex-shrink: 0;
+}
+
+
+/* 吹き出し */
+
+.speech-bubble {
+
+    position: relative;
+
+    background-color: #f3e9dc;
+
+    padding: 15px 20px;
+
+    border-radius: 15px;
+
+    max-width: 500px;
+}
+
+
+/* 吹き出しの三角 */
+
+.speech-bubble::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: -12px;
+
+    top: 35px;
+
+    border-top: 10px solid transparent;
+
+    border-bottom: 10px solid transparent;
+
+    border-right: 14px solid #f3e9dc;
+}
+
+
+/* 吹き出し内の文章 */
+
+.speech-bubble p {
+
+    margin: 0;
+
+    font-size: 15px;
+
+    line-height: 1.7;
+}
+
+.character-right {
+    justify-content: flex-end;
+}
+
+.character-right .speech-bubble::before {
+
+    left: auto;
+    right: -12px;
+
+    border-right: none;
+
+    border-left: 14px solid #f3e9dc;
+}
+
 details {
     margin-top: 20px;
 }
@@ -764,6 +852,32 @@ footer h2 {
         font-size: 15px;
 
         line-height: 1.9;
+    }
+
+    .character-comment {
+
+        gap: 12px;
+
+        margin: 25px 0;
+    }
+
+    .character-image {
+
+        width: 75px;
+
+        height: 75px;
+    }
+
+    .speech-bubble {
+
+        padding: 12px 15px;
+
+        border-radius: 12px;
+    }
+
+    .speech-bubble p {
+
+        font-size: 13px;
     }
 
 
