@@ -417,6 +417,19 @@ main {
     color: #4b3525;
 }
 
+.book-info h4 {
+    margin-top: 35px;
+    margin-bottom: 12px;
+
+    padding-bottom: 6px;
+
+    border-bottom: 2px solid #d8c7b5;
+
+    color: #6b4f3a;
+
+    font-size: 18px;
+}
+
 details {
     margin-top: 20px;
 }
